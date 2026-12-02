@@ -49,23 +49,21 @@
 
 | 処理手法 | OpenCV関数 | 処理目的 |
 |---|---|---|
-| 円形粒子の生成 | `cv.circle()` | 真の粒径が既知の模擬画像を生成 |
-| 二値化 | `cv.threshold()` | 粒子領域と背景領域の分離 |
+| 円形粒子の生成 | `cv.circle()` | 模擬粒子画像の生成 |
+| 二値化 | `cv.threshold()` | 粒子と背景の分離 |
 | 輪郭抽出 | `cv.findContours()` | 粒子輪郭の検出 |
-| 輪郭面積の算出 | `cv.contourArea()` | 粒子面積の測定 |
-| 膨張処理 | `cv.dilate()` | Watershed法における背景領域の推定 |
+| 輪郭面積の算出 | `cv.contourArea()` | 粒子面積の算出 |
+| 膨張処理 | `cv.dilate()` | Watershed法における粒子領域の拡張と背景マーカーの設定 |
 | 距離変換 | `cv.distanceTransform()` | 粒子内部の距離情報の取得 |
 | ラベリング | `cv.connectedComponents()` | 前景領域の識別およびマーカーの生成 |
 | Watershed法 | `cv.watershed()` | 重なり合う粒子の分離 |
 
 ### 3.4 粒径測定方法（Particle Size Measurement）
 
-抽出された粒子領域の面積を基に、等価円直径（Equivalent Circular Diameter：ECD）を算出する。
-
 粒子面積の測定には、実験条件に応じて以下の方法を用いる。
 
-- 輪郭に基づく面積算出（Contour Area）
-- 粒子領域内の画素数に基づく面積算出（Pixel Counting）
+- Contour Area：輪郭に基づく面積算出
+- Pixel Counting：粒子領域内の画素数に基づく面積算出
 
 等価円直径は、測定された粒子面積と同じ面積を持つ円の直径として定義する。
 
@@ -86,30 +84,61 @@ $$
 
 | 評価指標 | 評価目的 |
 |---|---|
-| Bias（個々の測定誤差） | 真値に対する測定値の過大・過小評価の確認 |
-| ME（Mean Error） | 測定誤差の平均的な方向および大きさの評価 |
-| MAE（Mean Absolute Error） | 測定誤差の絶対的な大きさの評価 |
-| Marker Count | Watershed法の初期マーカー領域数の確認 |
+| Error（個々の測定誤差） | 真値に対する測定値の過大・過小評価の確認 |
+| Absolute Error（絶対誤差）| 個々の測定誤差の大きさの評価 | 
+| ME（Mean Error） | 系統的な測定の偏りの評価 |
+| MAE（Mean Absolute Error） | 平均的な測定誤差の大きさの評価 |
+| RMSE（Root Mean Square Error） | 大きな測定誤差を重視した精度評価  |
+| Marker Count |初期前景マーカー領域数の確認 |
 | Detected Count | 検出・分離された粒子数の確認 |
-| Separation Success / Failure | 粒子分離の成否の判定 |
+| Separation Success / Failure | 粒子数に基づく分離の成否の判定 |
 
-測定誤差は以下の式により算出する。
+粒子分離の評価では、検出粒子数が真の粒子数と一致した場合を分離成功と判定する。分離失敗時の粒径測定誤差は欠損値（NaN）として扱い、分離性能と測定精度を区別して評価する。
 
-**Bias（個々の測定誤差）**
+また、散布図、折れ線グラフおよびヒートマップを用いて、各実験条件が粒径測定精度や粒子分離性能に及ぼす影響を分析する。
 
-$Bias_i=D_i-D_{true,i}$
+## 4. Experiment 1：基本的な粒径測定誤差の評価
 
-**Mean Error（ME）**
+### 実験概要
 
-$$
-ME=\frac{1}{n}\sum_{i=1}^{n}(D_i-D_{true,i})
-$$
+ノイズや粒子の重なりがない理想的な画像条件において、互いに重ならない20個の円形粒子をランダムに生成し、Contour Area法とPixel Count法による粒径測定精度を比較した。
 
-**Mean Absolute Error（MAE）**
+### 主な結果
 
-$$
-MAE=\frac{1}{n}\sum_{i=1}^{n}|D_i-D_{true,i}|
-$$
+- 粒子直径の増加に伴う測定誤差の明確な増加傾向は認められなかった。
+- Pixel Count法はContour Area法と比較して、MAEおよびRMSEがともに小さい値を示した。
+- 本実験条件下では、Pixel Count法の方が高い粒径測定精度を示した。
 
-また、実験結果をグラフやヒートマップによって可視化し、ノイズ強度、粒子間の中心距離および閾値比率が測定精度や粒子分離性能に及ぼす影響を分析する。
+| Method |	| MAE |	RMSE |
+|---|---|
+|Contour Area	| 0.929070	| 0.930746 |
+|Pixel Count	| 0.052327	| 0.071136 |
 
+
+![Measurement Error](figures/experiment1_diameter_abserror.png)
+
+### 考察
+
+面積の算出原理の違いや、デジタル画像における画素の離散化が、測定誤差の差につながった可能性がある。
+
+ただし、ノイズや粒子の重なりがある画像に対しても、同様の結果が得られるとは限らない。
+
+## 5. Experiment 2：基本的な粒径測定誤差の評価
+
+### 実験概要
+
+ノイズや粒子の重なりがない理想的な画像条件において、互いに重ならない20個の円形粒子をランダムに生成し、Contour Area法とPixel Count法による粒径測定精度を比較した。
+
+### 主な結果
+
+- 粒子直径の増加に伴う測定誤差の明確な増加傾向は認められなかった。
+- Pixel Count法はContour Area法と比較して、MAEおよびRMSEがともに小さい値を示した。
+- 本実験条件下では、Pixel Count法の方が高い粒径測定精度を示した。
+
+![Measurement Error](figures/experiment1_diameter_abserror.png)
+
+### 考察
+
+面積の算出原理の違いや、デジタル画像における画素の離散化が、測定誤差の差につながった可能性がある。
+
+ただし、ノイズや粒子の重なりがある画像に対しても、同様の結果が得られるとは限らない。
