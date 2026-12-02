@@ -185,7 +185,17 @@ Contour Area法とPixel Count法によって粒子面積および等価円直径
 | Raw Pixel Count | 4054 | 71.8451 | -8.1549 | 8.1549 |
 | Filled Contour Pixel Count | 4964 | 79.5007 | -0.4993 | **0.4993** |
 
-![Effect of Gaussian Noise](figures/experiment2_Effect of Gaussian Noise on Measurement Accuracy.png)
+
+#### ノイズ強度と測定精度の関係
+![Effect of Gaussian_Noise on Measurement Accuracy](figures/experiment2_Effect_of_Gaussian_Noise_on_Measurement_Accuracy.png)
+
+ノイズ強度の増加に伴い、3種類の測定方法すべてにおいてMAEが増加する傾向が認められた。
+
+特に、Raw Pixel Count法ではσ = 30以上で測定誤差が大きく増加した。一方、Filled Contour Pixel Count法では、すべてのノイズ条件においてMAEが最小または同率最小となった。
+
+また、測定方法によってノイズ強度に対するMAEの変化傾向が異なることから、ノイズ強度と測定方法との間に交互作用が存在する可能性が示唆された。
+
+σ = 60において、Filled Contour Pixel Count法はRaw Pixel Count法と比較してMAEを約93.7%低減した。
 
 #### 考察
 
