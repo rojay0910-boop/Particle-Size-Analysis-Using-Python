@@ -123,8 +123,7 @@ Contour Area法とPixel Count法によって粒子面積および等価円直径
 |Contour Area	| 0.929070	| 0.930746 |
 |Pixel Count	| **0.052327**	| **0.071136** |
 
-
-![Measurement ABS_Error](figures/experiment1_diameter_abserror.png)
+<img src="figures/experiment1_diameter_abserror.png" width="700">
 
 ### 考察
 
@@ -181,7 +180,8 @@ Contour Area法とPixel Count法によって粒子面積および等価円直径
 
 
 #### ノイズ強度と測定精度の関係
-![Effect of Gaussian_Noise on Measurement Accuracy](figures/experiment2_Effect_of_Gaussian_Noise_on_Measurement_Accuracy.png)
+
+<img src="figures/experiment2_Effect_of_Gaussian_Noise_on_Measurement_Accuracy.png" width="700">
 
 ノイズ強度の増加に伴い、3種類の測定方法すべてにおいてMAEが増加する傾向が認められた。
 
@@ -220,7 +220,7 @@ Watershed法を用いて重なり合う粒子の分離を試み、粒子の重�
 
 さらに、距離変換画像に対する閾値比率（Threshold Ratio）を変化させ、初期マーカーの生成、粒子分離性能および分離後の粒径測定精度への影響を評価した。
 
-![Two Different Center Distances](figures/experiment3_Synthetic_Particle_Images_with_Different_Center_Distances.png)
+<img src="figures/experiment3_Synthetic_Particle_Images_with_Different_Center_Distances.png" width="500">
 
 ### 実験条件
 
@@ -266,7 +266,7 @@ Threshold Ratioが小さい場合、前景領域が広く抽出されるため�
 
 ### Watershed法による粒子分離の処理フロー
 
-![Watershed Segmentation Workflow](figures/experiment3_Watershed_Segmentation_Workflow.png)
+<img src="figures/experiment3_Watershed_Segmentation_Workflow.png" width="700">
 
 二値化画像に対して距離変換を行った結果、各粒子の中心付近に距離値のピークが確認された。
 
@@ -296,7 +296,7 @@ Threshold Ratioが小さい場合、前景領域が広く抽出されるため�
 
 #### 粒子分離性能の評価
 
-![Detected Particle Count Heatmap](figures/experiment3_detected_count_heatmap.png)
+<img src="figures/experiment3_detected_count_heatmap.png" width="600">
 
 粒子間の中心距離およびThreshold Ratioを変化させ、Watershed法による粒子分離性能を評価した。
 
@@ -320,7 +320,7 @@ Threshold Ratioが小さい場合、前景領域が広く抽出されるため�
 
 #### 分離後の粒径測定精度の評価
 
-![Diameter MAE Heatmap](figures/experiment3_diameter_mae_heatmap.png)
+<img src="figures/experiment3_diameter_mae_heatmap.png" width="600">
 
 粒子分離に成功した条件について、分離後の粒子領域から等価円直径を算出し、真値との比較により粒径測定精度を評価した。
 
