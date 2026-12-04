@@ -1,0 +1,42 @@
+body {
+    font-size: 9pt;
+    line-height: 1.4;
+}
+
+h1 {
+    font-size: 15pt;
+}
+
+h2 {
+    font-size: 13pt;
+}
+
+h3 {
+    font-size: 11pt;
+}
+
+h4 {
+    font-size: 9pt;
+}
+
+table {
+    font-size: 9pt;
+}
+
+/* 一般圖片 */
+img {
+    max-width:65%;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+}
+
+/* Heatmap */
+img[src*="heatmap"] {
+    max-width: 60%;
+}
+
+/* Watershed 處理流程圖 */
+img[src*="workflow"] {
+    max-width: 75%;
+}
