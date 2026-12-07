@@ -20,12 +20,18 @@ h4 {
 }
 
 table {
-    font-size: 10pt;
+    font-size: 9pt;
+    margin: 10px auto;
+    border-collapse: collapse;
 }
-
+th, td {
+    white-space: nowrap;
+    padding: 5px 8px;
+    vertical-align: middle;
+}
 /* 一般圖片 */
 img {
-    max-width:65%;
+    max-width:75%;
     height: auto;
     display: block;
     margin: 10px auto;
@@ -39,4 +45,17 @@ img[src*="heatmap"] {
 /* Watershed 處理流程圖 */
 img[src*="workflow"] {
     max-width: 75%;
+}
+
+{
+    "markdown-pdf.styles": [
+        "markdown-pdf.css"
+    ],
+    "markdown-pdf.stylesRelativePathFile": true,
+    "markdown-pdf.format": "A4",
+    "markdown-pdf.margin.top": "15mm",
+    "markdown-pdf.margin.bottom": "15mm",
+    "markdown-pdf.margin.left": "15mm",
+    "markdown-pdf.margin.right": "15mm",
+    "markdown-pdf.displayHeaderFooter": false
 }
