@@ -29,9 +29,9 @@ th, td {
     padding: 5px 8px;
     vertical-align: middle;
 }
-/* 一般圖片 */
+/* 一般画像 */
 img {
-    max-width:75%;
+    max-width:80%;
     height: auto;
     display: block;
     margin: 10px auto;
@@ -47,15 +47,3 @@ img[src*="workflow"] {
     max-width: 75%;
 }
 
-{
-    "markdown-pdf.styles": [
-        "markdown-pdf.css"
-    ],
-    "markdown-pdf.stylesRelativePathFile": true,
-    "markdown-pdf.format": "A4",
-    "markdown-pdf.margin.top": "15mm",
-    "markdown-pdf.margin.bottom": "15mm",
-    "markdown-pdf.margin.left": "15mm",
-    "markdown-pdf.margin.right": "15mm",
-    "markdown-pdf.displayHeaderFooter": false
-}
