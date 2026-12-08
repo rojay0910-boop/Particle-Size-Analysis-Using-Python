@@ -117,10 +117,10 @@ D_{eq}=2\sqrt{\frac{A}{\pi}}
 
 <div align="center">
 
-| Method | MAE |	RMSE |
-|---|---|---|
-|Contour Area	| 0.929070	| 0.930746 |
-|Raw Pixel Count	| **0.052327**	| **0.071136** |
+| Method | Bias | MAE |	RMSE |
+|---|---|---|---|
+|Contour Area	| -0.929070 | 0.929070	| 0.930746 |
+|Raw Pixel Count	| -0.017047 | **0.052327**	| **0.071136** |
 
 </div>
 
