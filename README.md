@@ -53,13 +53,25 @@
 
 ### 3.4 粒径測定方法（Particle Size Measurement）
 
-粒子面積の測定には、実験条件に応じて以下の3種類の方法を用いる。
+粒子面積の測定には、実験条件に応じて以下の4種類の方法を用いる。
 
-| Method | 測定原理 |
-|---|---|
-| Contour Area | 輪郭座標に基づく幾何学的な面積算出 |
-| Raw Pixel Count | 二値化画像の前景画素数に基づく面積算出 |
-| Filled Contour Pixel Count | 輪郭内部を塗りつぶした領域の画素数に基づく面積算出 |
+**Contour Area** 
+
+輪郭座標に基づく幾何学的な面積算出。
+
+**Raw Pixel Count法（前景画素数計数法）**
+
+二値化画像における前景画素数を直接計数し、粒子面積および等価円直径を算出する方法である。輪郭内部の塗りつぶしやノイズ除去などの追加処理は行わない。
+
+**Filled Contour Pixel Count法（輪郭内部塗りつぶし画素数計数法）**
+
+検出された輪郭のうち、面積が最大の輪郭を選択し、その内部を塗りつぶした後、画素数を計数することで粒子面積および等価円直径を算出する方法である。
+
+**Label-based Pixel Count法（ラベル領域の画素数計数法）**
+
+Watershed法による粒子分離後、各粒子に割り当てられたラベル領域の画素数を計数し、粒子面積および等価円直径を算出する方法である。
+なお、Watershed法によって生成された境界画素（ラベル値 −1）は、粒子面積の算出対象に含めない。
+本手法はExperiment 3における分離後の粒径測定に使用する。
 
 これらの手法を比較することで、面積算出方法の違いおよびノイズによる画素欠損が粒径測定精度に及ぼす影響を評価する。
 測定された粒子面積を基に、等価円直径（Equivalent Circular Diameter：ECD）を算出する。
@@ -108,14 +120,14 @@ D_{eq}=2\sqrt{\frac{A}{\pi}}
 | Method | MAE |	RMSE |
 |---|---|---|
 |Contour Area	| 0.929070	| 0.930746 |
-|Pixel Count	| **0.052327**	| **0.071136** |
+|Raw Pixel Count	| **0.052327**	| **0.071136** |
 
 </div>
 
 <img src="figures/experiment1_diameter_error.png" width="700">
 
 - 図によると、粒子直径の増加に伴う測定誤差の明確な増加傾向は認められなかった。
-- Pixel Count法はContour Area法と比較して、MAEおよびRMSEがともに小さい値を示した。
+- Raw Pixel Count法はContour Area法と比較して、MAEおよびRMSEがともに小さい値を示した。
 
 ### 考察
 
@@ -356,11 +368,12 @@ Watershed法によって重なり合う粒子を分離できた場合でも、�
 ```text
 Particle-Size-Analysis/
 ├── README.md
+├── README.pdf
 ├── requirements.txt
 ├── notebooks/
 │   ├── 01_basic_particle_measurement.ipynb
-│   ├── experiment2_noise_analysis.ipynb
-│   └── experiment3_watershed.ipynb
+│   ├── 02_noise_impact_analysis.ipynb
+│   └── 03_watershed_segmentation.ipynb
 ├── figures/
 │   ├── experiment1_diameter_error.png
 │   ├── experiment2_effect_of_gaussian_noise_on_measurement_accuracy.png
@@ -370,7 +383,10 @@ Particle-Size-Analysis/
 |   └── experiment3_diameter_dae_heatmap.png
 └── results/
     ├── experiment1_results.csv
+    ├── experiment1_results_summary.csv
     ├── experiment2_results.csv
+    ├── experiment2_results_summary
+    ├── experiment2_summary_3methods
     └── experiment3_results.csv
 ```
 
