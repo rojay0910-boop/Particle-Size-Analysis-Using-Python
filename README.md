@@ -95,7 +95,7 @@ D_{eq}=2\sqrt{\frac{A}{\pi}}
 |---|---|
 | Error（個々の測定誤差） | 真値に対する測定値の過大・過小評価の確認 |
 | Absolute Error（絶対誤差）| 個々の測定誤差の大きさの評価 | 
-| ME（Mean Error） | 系統的な測定の偏りの評価 |
+| Bias | 系統的な測定の偏りの評価 |
 | MAE（Mean Absolute Error） | 平均的な測定誤差の大きさの評価 |
 | RMSE（Root Mean Square Error） | 大きな測定誤差を重視した精度評価  |
 | Marker Count |初期前景マーカー領域数の確認 |
@@ -123,6 +123,8 @@ D_{eq}=2\sqrt{\frac{A}{\pi}}
 |Raw Pixel Count	| -0.017047 | **0.052327**	| **0.071136** |
 
 </div>
+
+[Experiment 1 Results](results/experiment1_results_summary.csv)
 
 <img src="figures/experiment1_diameter_error.png" width="700">
 
@@ -220,7 +222,7 @@ Raw Pixel Count法では、ノイズによる粒子内部の画素欠損が面�
 同一画像内に同じ半径を持つ2個の円形粒子を生成し、粒子間の中心距離を段階的に変化させることで、異なる重なり条件を再現した。
 以下に、粒子間の中心距離に応じた非重複状態および重複状態の模式図を示す。
 
-<img src="figures/experiment3_Synthetic_Particle_Images_with_Different_Center_Distances.png" width="500">
+<img src="figures/experiment3_synthetic_particle_images_with_different_center_distances.png" width="500">
 
 Watershed法を用いて重なり合う粒子の分離を試み、粒子の重なり程度が分離性能に及ぼす影響を検討した。
 さらに、距離変換画像に対する閾値比率（Threshold Ratio）を変化させ、初期マーカーの生成、粒子分離性能および分離後の粒径測定精度への影響を評価した。
@@ -377,7 +379,7 @@ Particle-Size-Analysis/
 ├── figures/
 │   ├── experiment1_diameter_error.png
 │   ├── experiment2_effect_of_gaussian_noise_on_measurement_accuracy.png
-│   ├── experiment3_synthetic_particle_images_with_Different_center_distances.png
+│   ├── experiment3_synthetic_particle_images_with_different_center_distances.png
 |   ├── experiment3_watershed_segmentation_workflow.png
 |   ├── experiment3_detected_count_heatmap.png
 |   └── experiment3_diameter_dae_heatmap.png
