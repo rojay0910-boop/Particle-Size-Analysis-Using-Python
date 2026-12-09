@@ -31,7 +31,7 @@ th, td {
 }
 /* 一般画像 */
 img {
-    max-width:80%;
+    max-width:75%;
     height: auto;
     display: block;
     margin: 10px auto;
