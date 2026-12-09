@@ -124,9 +124,9 @@ D_{eq}=2\sqrt{\frac{A}{\pi}}
 
 </div>
 
-[Experiment 1 Results](results/experiment1_results_summary.csv)
-
+<p align="center">
 <img src="figures/experiment1_diameter_error.png" width="700">
+</p>
 
 - 図によると、粒子直径の増加に伴う測定誤差の明確な増加傾向は認められなかった。
 - Raw Pixel Count法はContour Area法と比較して、MAEおよびRMSEがともに小さい値を示した。
@@ -263,15 +263,25 @@ Threshold Ratioが小さい場合、前景領域が広く抽出されるため�
 
 ### Watershed法による粒子分離の処理フロー
 
+粒子半径15 px、粒子間の中心距離25 px（軽度重複状態）、Threshold Ratio 0.7の条件を代表例として、Watershed法による粒子分離の各処理段階を可視化した。
+
 <img src="figures/experiment3_Watershed_Segmentation_Workflow.png" width="700">
 
-二値化画像に対して距離変換を行った結果、各粒子の中心付近に距離値のピークが確認された。
-適切なThreshold Ratioを設定することで、重なり合う粒子から2つの独立した確実な前景領域（Sure Foreground）を抽出し、さらに、初期マーカーを生成し、Watershed法を適用することで、重なり合う粒子を2つの領域に分離した。
-ただし、粒子数が正しく検出された場合でも、分離後の粒子形状や面積が元の粒子と一致するとは限らない。そのため、分離性能に加えて、分離後の粒径測定精度についても評価を行った。
+| 処理段階 | 処理内容 |
+|---|---|
+| (a) Original Image | 2個の円形粒子が重複した元画像を生成する。 |
+| (b) Binary Image | 二値化処理により、粒子領域と背景領域を区別する。 |
+| (c) Distance Transform | 各前景画素から最も近い背景画素までの距離を算出する。 |
+| (d) Sure Foreground | 距離変換画像にThreshold Ratioを適用し、各粒子の中心付近にある確実な前景領域を抽出する。 |
+| (e) Initial Markers | 背景領域、未確定領域および各粒子の前景領域にラベルを割り当てる。 |
+| (f) Watershed Result | 初期マーカーに基づいてWatershed処理を行い、重複した粒子を2つの独立した領域に分離する。 |
+
+本条件では、距離変換および閾値処理によって2つの独立した前景マーカーが抽出され、Watershed法による粒子分離に成功した。
+ただし、分離後の粒子領域は元の円形粒子の形状を完全に復元したものではない。そのため、粒子分離の成功と粒径測定精度は区別して評価する必要がある。
 
 ### 評価方法
 
-粒子分離性能および分離後の粒径測定精度を評価するため、以下の指標を用いた。
+分離後の各ラベル領域に対してLabel-based Pixel Count法を適用し、粒子面積および等価円直径を算出することで、粒径測定精度を定量的に評価した。また、粒子分離性能および分離後の粒径測定精度を評価するため、以下の指標を用いた。
 
 | 評価指標 | 評価目的 |
 |---|---|
