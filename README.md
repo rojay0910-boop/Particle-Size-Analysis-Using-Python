@@ -316,7 +316,7 @@ Threshold Ratioが小さい場合、前景領域が広く抽出されるため�
 
 ### 分離後の粒径測定精度の評価
 
-<img src="figures/experiment3_diameter_mae_heatmap.png" width="600">
+<img src="figures/experiment3_diameter_dae_heatmap.png" width="600">
 
 粒子分離に成功した条件について、分離後の粒子領域から等価円直径を算出し、真値との比較により粒径測定精度を評価した。
 分離に失敗した条件については、測定誤差を算出せず、ヒートマップ上に「Failed」と表示した。
